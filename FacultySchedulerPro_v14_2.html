@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty Scheduler Pro - v14.2 (Restored Stable)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    /* --- FACULTY SCHEDULER PRO CSS (v14.2 Restored) --- */
+    #fsp-app {
+        --c-pri: #4f46e5;       
+        --c-pri-l: #eef2ff;     
+        --c-acc: #10b981;       
+        --c-acc-l: #ecfdf5;     
+        --c-bg: #ffffff;        
+        --c-bord: #94a3b8;      
+        --c-text: #0f172a;      
+        --c-meta: #475569;      
+        --c-badge: #1e293b;     
+        --c-danger: #ef4444;
+        --c-warn: #f59e0b;
+
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: var(--c-text);
+        background: var(--c-bg);
+        border: 1px solid #cbd5e1; 
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+        font-size: 13px;
+        line-height: 1.5;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        position: relative;
+        margin-bottom: 40px;
+    }
+
+    #fsp-app * { box-sizing: border-box; }
+
+    /* Header */
+    #fsp-app .fsp-h { 
+        background: #fff; padding: 20px 30px; border-bottom: 1px solid #e2e8f0; 
+        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
+    }
+    #fsp-app .fsp-h h2 { margin: 0; font-size: 26px; font-weight: 800; color: var(--c-pri); letter-spacing: -0.5px; line-height: 1.2; }
+    #fsp-app .fsp-h p { margin: 4px 0 0 0; color: var(--c-meta); font-size: 13px; font-weight: 500; }
+
+    /* Navigation */
+    #fsp-app .fsp-nav { 
+        background: #f8fafc; padding: 0 30px; border-bottom: 1px solid #cbd5e1; 
+        display: flex; gap: 4px; align-items: flex-end; flex-wrap: wrap;
+    }
+    #fsp-app .fsp-tab { 
+        background: #f1f5f9; border: 1px solid #cbd5e1; border-bottom: none; 
+        padding: 12px 24px; color: var(--c-meta); font-weight: 600; cursor: pointer; 
+        border-radius: 6px 6px 0 0; margin-bottom: -1px; transition: 0.1s; font-size: 13px;
+    }
+    #fsp-app .fsp-tab:hover { background: #fff; color: var(--c-pri); }
+    #fsp-app .fsp-tab.active { 
+        background: #fff; color: var(--c-pri); border-top: 3px solid var(--c-pri); padding-top: 10px;
+        border-bottom: 1px solid #fff; z-index: 2;
+    }
+
+    /* Content */
+    #fsp-app .fsp-body { padding: 30px; background: #fff; min-height: 600px; } 
+    #fsp-app .fsp-card { 
+        background: #fff; border: 1px solid #cbd5e1; border-radius: 4px; 
+        margin-bottom: 25px; overflow: hidden;
+    }
+    #fsp-app .fsp-ch { 
+        padding: 12px 15px; background: #f8fafc; border-bottom: 1px solid #cbd5e1; 
+        font-weight: 700; color: var(--c-text); display: flex; justify-content: space-between; align-items: center; 
+        user-select: none; font-size: 14px;
+    }
+    #fsp-app .fsp-cc { padding: 20px; }
+
+    /* Buttons */
+    #fsp-app .fsp-btn { 
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 14px; 
+        border-radius: 4px; font-weight: 600; cursor: pointer; border: 1px solid transparent; 
+        transition: 0.2s; text-decoration: none; font-size: 13px; height: 34px; line-height: 1;
+    }
+    #fsp-app .btn-xl { 
+        padding: 10px 30px; font-size: 14px; font-weight: 700; height: 42px;
+        background: var(--c-pri); color: #fff; 
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    #fsp-app .btn-xl:hover { background: #4338ca; transform: translateY(-1px); }
+
+    #fsp-app .btn-p { background: var(--c-pri); color: #fff; } 
+    #fsp-app .btn-p:hover { background: #4338ca; }
+    #fsp-app .btn-s { background: #fff; border-color: #cbd5e1; color: var(--c-text); } 
+    #fsp-app .btn-s:hover { background: #f8fafc; }
+    #fsp-app .btn-d { background: #fff; border-color: #fca5a5; color: #dc2626; } 
+    #fsp-app .btn-d:hover { background: #fef2f2; }
+    #fsp-app .btn-icon { padding: 0; width: 32px; height: 32px; min-width: 32px; display:flex; align-items:center; justify-content:center; }
+    
+    /* Inputs */
+    #fsp-app .fsp-inp { 
+        width: 100%; padding: 0 8px; border: 1px solid #cbd5e1; border-radius: 4px; 
+        font-size: 13px; height: 32px; outline: none; transition: 0.2s; color: var(--c-text);
+        background: #fff;
+    }
+    #fsp-app .fsp-inp:focus { border-color: var(--c-pri); }
+    
+    /* FIXED WIDTHS FOR TABLE INPUTS & COLUMNS */
+    #fsp-app .fsp-tbl input, 
+    #fsp-app .fsp-tbl select { width: 100% !important; box-sizing: border-box; }
+    
+    /* Equal Width Columns for Class Setup (7 cols + 1 drag) */
+    #fsp-app #cfg-classes .fsp-tbl th:first-child { width: 40px !important; }
+    #fsp-app #cfg-classes .fsp-tbl th:not(:first-child) { width: 13.5% !important; }
+
+    /* --- TABLE STYLES --- */
+    #fsp-app .fsp-tbl { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; border: 1px solid #cbd5e1; }
+    #fsp-app .fsp-tbl th { text-align: left; padding: 10px 8px; background: #f1f5f9; color: var(--c-text); border-bottom: 1px solid #cbd5e1; font-weight: 600; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #fsp-app .fsp-tbl td { padding: 6px 8px; border-bottom: 1px solid #cbd5e1; vertical-align: middle; }
+    #fsp-app .fsp-tbl tr:last-child td { border-bottom: none; }
+
+    /* Output Tables (Timetables) */
+    #fsp-app .tt-tbl { 
+        width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; 
+        border: 1px solid var(--c-bord); 
+    }
+    #fsp-app .tt-tbl th { 
+        text-align: center; vertical-align: middle; padding: 12px 5px; 
+        background: #f8fafc; color: #1e293b; 
+        border: 1px solid var(--c-bord); 
+        font-weight: 800; text-transform: uppercase; font-size: 13px; letter-spacing: 0.5px;
+    }
+    #fsp-app .tt-tbl td { 
+        padding: 5px; 
+        border: 1px solid var(--c-bord); 
+        vertical-align: middle;
+        text-align: center;
+        background: #fff;
+    }
+    
+    #fsp-app .col-time {
+        width: 110px; text-align: center !important; vertical-align: middle !important;
+        font-weight: 800; background: #fff; color: #334155; 
+        line-height: 1.4; font-size: 13px;
+    }
+
+    /* Content Styling */
+    #fsp-app .cell-content { line-height: 1.5; font-size: 12px; font-family: 'Arial', sans-serif; text-align: left; }
+    #fsp-app .cc-sub { font-weight: 800; color: #000; font-size: 13px; }
+
+    /* Item Box for Master View */
+    #fsp-app .item-box {
+        display: block;
+        margin-bottom: 2px; padding: 4px 6px; 
+        text-align: left;
+        font-family: 'Arial', sans-serif;
+        border-radius: 4px;
+        border: 1px solid transparent;
+    }
+    #fsp-app .ib-l { background-color: var(--c-pri-l); color: #1e3a8a; }
+    #fsp-app .ib-p { background-color: var(--c-acc-l); color: #064e3b; }
+    
+    /* Badges */
+    #fsp-app .cc-badge-dark { 
+        display: inline-block; background: var(--c-badge); color: #fff; 
+        padding: 1px 5px; border-radius: 4px; font-size: 11px; font-weight: 600; margin: 0 3px;
+    }
+
+    /* Config Chips */
+    #fsp-app .fac-chip {
+        border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 4px; 
+        background: #fff; display: flex; align-items: center; justify-content: space-between;
+        gap: 10px; width: 100%;
+        margin-bottom: 5px; /* Default margin */
+    }
+    #fsp-app .fac-chip:hover { border-color: var(--c-pri); background: #f8fafc; }
+    
+    /* INLINE EXPANSION PANEL */
+    #fsp-app .inline-panel {
+        margin-top: -6px; /* Pull closer to item above */
+        margin-bottom: 15px;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-top: none;
+        border-radius: 0 0 6px 6px;
+        padding: 15px;
+        animation: slideDown 0.2s ease-out;
+    }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+    #fsp-app .org-list { display: flex; flex-direction: column; gap: 10px; }
+    #fsp-app .org-item { display: flex; align-items: center; }
+    #fsp-app .org-lbl { width: 140px; font-size: 13px; font-weight: 600; color: var(--c-meta); }
+    #fsp-app .org-inp { flex-grow: 1; max-width: 400px; }
+
+    #fsp-app .hidden { display: none !important; }
+    #fsp-app .drag-handle { cursor: grab; color: #94a3b8; padding: 5px; font-size:16px; }
+    #fsp-app .drag-handle:active { cursor: grabbing; color: var(--c-pri); }
+    
+    #fsp-load { position: fixed; inset: 0; background: rgba(255,255,255,0.95); z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #fsp-app .spin { width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top-color: var(--c-pri); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    
+    /* Custom Modal (For Confirm Only) */
+    .fsp-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 10000; display: flex; align-items: center; justify-content: center; }
+    .modal-box { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); max-width: 320px; width: 100%; text-align: center; }
+    .modal-box.modal-lg { max-width: 800px; }
+    .modal-box h3 { margin: 0 0 10px 0; color: #1e293b; }
+    .modal-box p { margin: 0 0 20px 0; color: #64748b; font-size: 14px; }
+    .modal-act { display: flex; gap: 10px; justify-content: center; }
+    
+    /* Busy/Sync Grid */
+    .busy-grid { width: 100%; border-collapse: collapse; margin: 0; table-layout: fixed; background: #fff; }
+    .busy-grid th { background: #f1f5f9; padding: 8px; border: 1px solid #cbd5e1; font-size: 11px; color: #475569; }
+    .busy-grid td { border: 1px solid #cbd5e1; padding: 0; text-align: center; height: 32px; cursor: pointer; transition: 0.1s; user-select: none; }
+    .busy-cell { background-color: #fee2e2; color: #b91c1c; font-weight: 700; font-size: 10px; }
+    .busy-cell:hover { background-color: #fecaca; }
+    .avail-cell { background-color: #fff; }
+    .avail-cell:hover { background-color: #f1f5f9; }
+    
+    /* New: Sync Fixed Slot */
+    .sync-fixed { background-color: #dbeafe !important; color: #1e40af; border: 2px solid #3b82f6; }
+    .sync-blocked { background-color: #f1f5f9; color: #94a3b8; font-size: 10px; font-weight: 700; cursor: not-allowed; }
+    .sync-blocked:hover { background-color: #e2e8f0; }
+
+    /* Load Info Box */
+    .load-info-box {
+        margin-top: 10px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 15px; font-size: 13px;
+    }
+    .li-row { display: flex; justify-content: space-between; margin-bottom: 6px; border-bottom: 1px dashed #e2e8f0; padding-bottom: 4px; }
+    .li-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .li-val { font-weight: 700; }
+    .stat-good { color: var(--c-acc); }
+    .stat-warn { color: var(--c-warn); }
+    .stat-bad { color: var(--c-danger); }
+    
+    .sol-box { margin-top:10px; background:#f0fdf4; border:1px solid #bbf7d0; padding:10px; border-radius:4px; font-size:12px; color:#166534; display:flex; gap:10px; align-items:flex-start;}
+    .sol-box.err { background:#fef2f2; border-color:#fecaca; color:#991b1b; }
+    .sol-icon { margin-top:2px; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media print {
+        body { padding: 0; background: #fff; } 
+        #fsp-app { border: none; box-shadow: none; margin: 0; }
+        .no-print { display: none !important; }
+        #fsp-app .fsp-card { border: 1px solid #000; box-shadow: none; break-inside: avoid; }
+    }
+</style>
+</head>
+<body>
+<div id="fsp-app">
+    <div id="fsp-load" class="hidden"><div class="spin"></div><p style="margin-top:20px; font-weight:600; color:#475569;">Generating Optimal Schedule...</p></div>
+    
+    <!-- Confirm Modal Only -->
+    <div id="fsp-modal" class="hidden fsp-modal-overlay">
+        <div class="modal-box">
+            <h3>Are you sure?</h3>
+            <p>This will delete ALL data including faculty, classes, and setup configurations. This action cannot be undone.</p>
+            <div class="modal-act">
+                <button onclick="FSP.closeModal()" class="fsp-btn btn-s">Cancel</button>
+                <button onclick="FSP.doClear()" class="fsp-btn btn-d">Yes, Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="fsp-h no-print">
+        <div>
+            <h2>Faculty Scheduler Pro</h2>
+            <p>v14.2 | Restored Stable</p>
+        </div>
+        <div style="display:flex; gap:15px; align-items:center;">
+            <button onclick="FSP.gen()" class="fsp-btn btn-xl"><i class="fas fa-magic"></i> GENERATE</button>
+            <button onclick="window.print()" class="fsp-btn btn-s" style="height:42px; padding:0 20px;"><i class="fas fa-print"></i> Print</button>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="fsp-nav no-print">
+        <button onclick="FSP.nav('setup')" id="tab-setup" class="fsp-tab active">1. Setup Data</button>
+        <button onclick="FSP.nav('faculty')" id="tab-faculty" class="fsp-tab">2. Faculty View</button>
+        <button onclick="FSP.nav('view')" id="tab-view" class="fsp-tab">3. Class Timetable</button>
+        <button onclick="FSP.nav('master')" id="tab-master" class="fsp-tab">4. Master View</button>
+    </div>
+
+    <div class="fsp-body">
+        
+        <!-- 1. SETUP -->
+        <div id="pg-setup">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:30px;">
+                <div style="display:flex; flex-direction:column; gap:25px;">
+                    <!-- Org Info -->
+                    <div class="fsp-card">
+                        <div class="fsp-ch">Organization Details</div>
+                        <div class="fsp-cc org-list">
+                            <div class="org-item"><span class="org-lbl">College Name:</span><input id="org-name" class="fsp-inp org-inp" onchange="FSP.updOrg('name',this.value)"></div>
+                            <div class="org-item"><span class="org-lbl">Logo URL:</span><input id="org-logo" class="fsp-inp org-inp" placeholder="https://..." onchange="FSP.updOrg('logo',this.value)"></div>
+                            <div class="org-item"><span class="org-lbl">Department:</span><input id="org-dept" class="fsp-inp" onchange="FSP.updOrg('dept',this.value)"></div>
+                            <div class="org-item"><span class="org-lbl">Academic Year:</span><input id="org-year" class="fsp-inp" onchange="FSP.updOrg('year',this.value)"></div>
+                            <div class="org-item">
+                                <span class="org-lbl">Timetable Format:</span>
+                                <select id="org-fmt" class="fsp-inp" onchange="FSP.updOrg('format',this.value)">
+                                    <option value="TimeDays">Time (Rows) vs Days (Cols)</option>
+                                    <option value="DaysTime">Days (Rows) vs Time (Cols)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Manager -->
+                    <div class="fsp-card">
+                        <div class="fsp-ch">
+                            <span>Data Manager</span>
+                            <div style="display:flex; gap:10px;">
+                                <button onclick="FSP.askClear()" class="fsp-btn btn-d"><i class="fas fa-trash"></i> Clear All</button>
+                                <button onclick="FSP.backup()" class="fsp-btn btn-s"><i class="fas fa-download"></i> Backup</button>
+                                <input type="file" id="f-in" accept=".json" style="display:none" onchange="FSP.restore(this)">
+                                <button onclick="document.getElementById('f-in').click()" class="fsp-btn btn-s"><i class="fas fa-upload"></i> Restore</button>
+                            </div>
+                        </div>
+                        <div class="fsp-cc">
+                            <div style="margin-bottom:20px;" id="cfg-days"></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-top:1px solid #f1f5f9; padding-top:15px;"><b>Time Slots</b> <button onclick="FSP.addSlot()" class="fsp-btn btn-p" style="height:28px; padding:0 12px;">+ Add Slot</button></div>
+                            <table class="fsp-tbl"><thead><tr><th>Time</th><th>Type</th><th align="center">Half?</th><th align="center">Action</th></tr></thead><tbody id="cfg-slots"></tbody></table>
+                        </div>
+                    </div>
+
+                    <!-- Common / Sync Groups -->
+                    <div class="fsp-card" style="border:1px solid #818cf8;">
+                        <div class="fsp-ch" style="background:#eef2ff; color:#3730a3;">
+                            <span>Common Slot Groups (Sync)</span>
+                        </div>
+                        <div class="fsp-cc">
+                            <p style="font-size:12px; color:#64748b; margin-top:0;">Lectures with the SAME subject name in selected classes will be forced into the SAME time slot (e.g. MDM, Electives).</p>
+                            <div style="display:flex; gap:10px; margin-bottom:10px; align-items:center;">
+                                <input id="sync-grp-n" placeholder="Group Name (e.g. SY MDM)" class="fsp-inp">
+                                <input id="sync-sub-n" placeholder="Subject Name (e.g. MDM)" class="fsp-inp">
+                            </div>
+                            <div style="margin-bottom:10px; max-height:100px; overflow-y:auto; border:1px solid #e2e8f0; padding:8px; border-radius:4px;" id="sync-class-list">
+                                <!-- Checkboxes injected here -->
+                            </div>
+                            <button onclick="FSP.addSync()" class="fsp-btn btn-p" style="width:100%; justify-content:center;">+ Add Sync Group</button>
+                            
+                            <div id="cfg-syncs" style="margin-top:15px; display:flex; flex-direction:column; gap:0;"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Faculty List -->
+                <div class="fsp-card">
+                    <div class="fsp-ch">Faculty List (Drag to reorder)</div>
+                    <div class="fsp-cc">
+                        <div style="display:flex; gap:10px; margin-bottom:15px;">
+                            <input id="new-p-n" placeholder="Name" class="fsp-inp"><input id="new-p-c" placeholder="Code" class="fsp-inp" style="width:80px;"><button onclick="FSP.addProf()" class="fsp-btn btn-p">Add</button>
+                        </div>
+                        <div id="cfg-profs" style="display:flex; flex-direction:column; gap:0;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Classes -->
+            <div class="fsp-card" style="margin-top:25px;">
+                <div class="fsp-ch">Classes & Subjects (Drag to reorder)</div>
+                <div class="fsp-cc">
+                    <div style="display:flex; gap:10px; margin-bottom:20px; background:#f8fafc; padding:15px; border-radius:4px; border:1px solid #e2e8f0; align-items:center;">
+                        <input id="new-c-n" placeholder="Class Name (e.g. SY)" class="fsp-inp" style="width:200px;"><input id="new-c-b" placeholder="Batches (A, B, C)" class="fsp-inp" style="width:200px;"><button onclick="FSP.addClass()" class="fsp-btn btn-p">+ Add Class</button>
+                    </div>
+                    <div id="cfg-classes"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. FACULTY VIEW -->
+        <div id="pg-faculty" class="hidden">
+            <div class="fsp-card no-print" style="padding:20px; display:flex; align-items:center; gap:20px;">
+                <label style="font-weight:700;">Select Faculty:</label>
+                <select id="sel-fac" onchange="FSP.renderFac()" class="fsp-inp" style="width:300px;"></select>
+                <button onclick="FSP.expF()" class="fsp-btn btn-s"><i class="fas fa-file-word"></i> Export View</button>
+            </div>
+            <div id="out-fac"></div>
+            
+            <div id="out-stats" class="fsp-card hidden" style="margin-top:20px;">
+                <div class="fsp-ch">Faculty Workload Analytics</div>
+                <div class="fsp-cc" style="padding:0;">
+                    <table class="tt-tbl" style="border:none; border-top:1px solid #cbd5e1;">
+                        <thead><tr><th>Faculty Name (Code)</th><th>Lect (h)</th><th>Prac (h)</th><th>Total Hours</th><th>Status</th></tr></thead>
+                        <tbody id="out-stats-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. CLASS VIEW -->
+        <div id="pg-view" class="hidden">
+            <div id="out-tt"></div>
+            <div id="out-err" class="fsp-card hidden" style="border-color:#ef4444; margin-top:20px;">
+                <div class="fsp-ch" style="background:#fef2f2; color:#b91c1c;">Unassigned Subjects Report</div>
+                <div class="fsp-cc" style="overflow-x:auto;"><table class="tt-tbl"><thead><tr><th>Class</th><th>Subject</th><th>Batch</th><th>Prof</th><th>Reason</th></tr></thead><tbody id="out-err-body"></tbody></table></div>
+            </div>
+        </div>
+
+        <!-- 4. MASTER VIEW -->
+        <div id="pg-master" class="hidden">
+            <div class="fsp-card">
+                <div class="fsp-ch">
+                    <span>Master Overview</span>
+                    <button onclick="FSP.expM()" class="fsp-btn btn-s"><i class="fas fa-file-word"></i> Export Master</button>
+                </div>
+                <div class="fsp-cc" style="overflow-x:auto;"><div id="out-master"></div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+    const DEF = {
+        days: ["Monday","Tuesday","Wednesday","Thursday","Friday"], half: [],
+        org: { name: "My College", logo: "", dept: "Department of Engineering", year: "2025-2026", format: "TimeDays" },
+        slots: [
+            {t:"10:00-11:00",type:"A",off:false}, {t:"11:00-12:00",type:"A",off:false},
+            {t:"12:00-12:45",type:"B",off:false}, {t:"12:45-01:45",type:"A",off:false},
+            {t:"01:45-02:45",type:"A",off:true}, {t:"02:45-03:45",type:"A",off:true}
+        ],
+        profs: [{id:"P1",name:"Prof. A",short:"PA",busy:{}},{id:"P2",name:"Prof. B",short:"PB",busy:{}},{id:"P3",name:"Prof. C",short:"PC",busy:{}}],
+        classes: [{name:"SY",batches:["S1","S2"], collapsed:false}],
+        alloc: {"SY":[{name:"Maths",type:"L",count:3,prof:"P1",batch:"All",room:""}]},
+        common: []
+    };
+
+    class App {
+        constructor() { this.dragCtx = null; this.tt = {}; this.activeBusy = -1; this.activeSync = -1; this.init(); }
+
+        init() {
+            try {
+                // v14.2 Key (Restored)
+                const s = localStorage.getItem('fsp_v142_db');
+                if (!s) {
+                    const old = localStorage.getItem('fsp_v14_db'); // Try prev version
+                    if(old) this.db = JSON.parse(old);
+                    else this.db = JSON.parse(JSON.stringify(DEF));
+                } else {
+                    this.db = JSON.parse(s);
+                }
+                
+                if(!this.db.half) this.db.half=[];
+                if(!this.db.org) this.db.org = { name:"", logo:"", dept:"", year:"", format:"TimeDays" };
+                if(!this.db.org.format) this.db.org.format = "TimeDays";
+                if(!this.db.common) this.db.common = [];
+                this.db.profs.forEach(p => { if(!p.busy) p.busy = {}; });
+                this.render();
+                const lt = localStorage.getItem('fsp_v142_tt');
+                if(lt) { this.tt=JSON.parse(lt); this.renderTT(); }
+            } catch(e) { this.db=JSON.parse(JSON.stringify(DEF)); this.render(); }
+        }
+        
+        save() { localStorage.setItem('fsp_v142_db', JSON.stringify(this.db)); }
+        
+        nav(p) {
+            document.querySelectorAll('#fsp-app .fsp-tab').forEach(e=>e.classList.remove('active'));
+            document.getElementById('tab-'+p).classList.add('active');
+            ['setup','faculty','view','master'].forEach(x=>document.getElementById('pg-'+x).classList.add('hidden'));
+            document.getElementById('pg-'+p).classList.remove('hidden');
+            if(p=='master') this.renderMaster();
+            if(p=='faculty') { this.renderFac(); this.calcStats(); }
+            if(p=='view') this.renderTT();
+        }
+
+        getCellContent(x, showClass = false) {
+            const prof = this.getProfShort(x.prof);
+            const isP = x.type === 'P';
+            const typeCol = isP ? '#065f46' : '#4f46e5';
+            return `
+            <div class="cell-content">
+                ${showClass ? `<span style="font-weight:800; color:#475569; margin-right:4px;">[${x.c}]</span>` : ''}
+                <span class="cc-sub">${x.name}</span>
+                <span style="color:${typeCol}; font-weight:800; font-size:11px;">[${x.type}]</span>
+                ${x.batch!='All' ? `<span class="cc-badge-dark">${x.batch}</span>` : ''}
+                <span>${prof}</span>
+                ${x.room ? `<span class="cc-badge-dark">${x.room}</span>` : ''}
+            </div>`;
+        }
+
+        render() {
+            document.getElementById('org-name').value = this.db.org.name || '';
+            document.getElementById('org-logo').value = this.db.org.logo || '';
+            document.getElementById('org-dept').value = this.db.org.dept || '';
+            document.getElementById('org-year').value = this.db.org.year || '';
+            document.getElementById('org-fmt').value = this.db.org.format || 'TimeDays';
+
+            document.getElementById('cfg-days').innerHTML = DAYS.map(d => {
+                const a = this.db.days.includes(d), h = this.db.half.includes(d);
+                return `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #f1f5f9;">
+                    <label style="font-weight:500;"><input type="checkbox" onchange="FSP.togDay('${d}','on')" ${a?'checked':''}> ${d}</label>
+                    <label style="color:#64748b; font-size:11px;"><input type="checkbox" onchange="FSP.togDay('${d}','half')" ${h?'checked':''} ${!a?'disabled':''}> Half-Day</label>
+                </div>`;
+            }).join('');
+            
+            document.getElementById('cfg-slots').innerHTML = this.db.slots.map((s,i) => `
+                <tr>
+                    <td><input value="${s.t}" onchange="FSP.setS(${i},'t',this.value)" class="fsp-inp"></td>
+                    <td><select onchange="FSP.setS(${i},'type',this.value)" class="fsp-inp"><option value="A" ${s.type=='A'?'selected':''}>Teach</option><option value="B" ${s.type=='B'?'selected':''}>Break</option></select></td>
+                    <td align="center"><input type="checkbox" ${s.off?'checked':''} onchange="FSP.setS(${i},'off',this.checked)"></td>
+                    <td align="center" style="vertical-align:middle;"><button class="fsp-btn btn-icon btn-d" onclick="FSP.delSlot(${i})" title="Delete Slot"><i class="fas fa-trash"></i></button></td>
+                </tr>`).join('');
+
+            document.getElementById('cfg-profs').innerHTML = this.db.profs.map((p,i) => `
+                <div class="fac-chip" data-idx="${i}" ondragover="FSP.over(event)" ondrop="FSP.drop(event,'p',null)" style="border-bottom: ${i === this.activeBusy ? 'none' : '1px solid #cbd5e1'}; border-radius: ${i === this.activeBusy ? '4px 4px 0 0' : '4px'}; margin-bottom:${i === this.activeBusy ? '0' : '5px'};">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <i class="fas fa-grip-vertical drag-handle" draggable="true" ondragstart="FSP.drag(event,'p',${i})"></i>
+                        <span style="font-weight:700; color:#94a3b8; font-size:11px; width:20px;">${i+1}</span>
+                        <div style="display:flex; flex-direction:column;">
+                            <span style="font-weight:600; color:var(--c-text);">${p.name}</span>
+                            <span style="font-size:11px; color:#64748b;">${p.short}</span>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="fsp-btn btn-icon btn-s" onclick="FSP.toggleBusy(event, ${i})" title="Set Busy/Availability Hours" style="${i===this.activeBusy?'background:#eef2ff; border-color:#4f46e5;':''}"><i class="fas fa-clock" style="color:var(--c-pri);"></i></button>
+                        <i class="fas fa-pen" onclick="FSP.editP(${i})" style="color:var(--c-text); cursor:pointer; font-size:12px; padding:8px;"></i>
+                        <i class="fas fa-times" onclick="FSP.delP(${i})" style="color:var(--c-danger); cursor:pointer; font-size:12px; padding:8px;"></i>
+                    </div>
+                </div>
+                ${i === this.activeBusy ? `<div class="inline-panel">
+                    <div style="margin-bottom:8px; font-weight:700; color:#3730a3; font-size:12px;">Availability: ${p.name} <span style="font-weight:400; color:#64748b;">(Click to mark BUSY)</span></div>
+                    <div style="overflow-x:auto;">${this.genBusyGrid(i)}</div>
+                </div>` : ''}
+            `).join('');
+            
+            document.getElementById('sync-class-list').innerHTML = this.db.classes.map(c => `
+                <label style="display:block; margin-bottom:2px; font-size:12px;">
+                    <input type="checkbox" value="${c.name}" class="sync-cls-chk"> ${c.name}
+                </label>
+            `).join('');
+            
+            document.getElementById('cfg-syncs').innerHTML = this.db.common.map((g, i) => {
+                let fixedInfo = '<span style="color:#64748b; font-size:11px; font-style:italic;">No slot fixed</span>';
+                if(g.fixed && Array.isArray(g.fixed) && g.fixed.length > 0) {
+                    const count = g.fixed.length;
+                    fixedInfo = `<span style="color:#059669; font-weight:700; font-size:11px;">Fixed: ${count} slot${count>1?'s':''}</span>`;
+                } else if (g.fixed && !Array.isArray(g.fixed)) {
+                    fixedInfo = `<span style="color:#059669; font-weight:700; font-size:11px;">Fixed: 1 slot</span>`;
+                }
+                return `
+                <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:8px; border-radius:${i === this.activeSync ? '4px 4px 0 0' : '4px'}; display:flex; justify-content:space-between; align-items:center; margin-bottom:${i === this.activeSync ? '0' : '8px'}; border-bottom:${i === this.activeSync ? 'none' : '1px solid #cbd5e1'};">
+                    <div>
+                        <div style="font-weight:700; color:#3730a3;">${g.name}</div>
+                        <div style="font-size:11px; color:#64748b;">Subject: <b>${g.sub}</b> | ${fixedInfo}</div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="fsp-btn btn-s btn-icon" onclick="FSP.toggleSync(${i})" title="Pick Common Slot" style="${i===this.activeSync?'background:#eef2ff; border-color:#4f46e5;':''}"><i class="fas fa-calendar-alt" style="color:#3730a3;"></i></button>
+                        <button class="fsp-btn btn-d btn-icon" onclick="FSP.delSync(${i})"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+                ${i === this.activeSync ? `<div class="inline-panel" style="margin-bottom:8px;">
+                    <div style="margin-bottom:8px; font-weight:700; color:#3730a3; font-size:12px;">Common Slots for ${g.name} <span style="font-weight:400; color:#64748b;">(Click White cells to fix)</span></div>
+                    <div style="overflow-x:auto;">${this.genSyncGrid(i)}</div>
+                </div>` : ''}
+                `;
+            }).join('');
+            
+            const capacity = this.getCap();
+            document.getElementById('cfg-classes').innerHTML = this.db.classes.map((c,i) => {
+                const ls = this.db.alloc[c.name]||[];
+                const load = this.calcLoad(c.name, capacity);
+                let statusColor = "#10b981"; if (load.pct > 90) statusColor = "#f59e0b"; if (load.pct > 100) statusColor = "#ef4444";
+                const info = `<span style="color:${statusColor}; font-weight:800;">Occupied: ${load.totalGrid}/${capacity} (${Math.round(load.pct)}%)</span>`;
+                let solHtml = '';
+                if(load.rem < 0) solHtml = `<div class="sol-box err"><i class="fas fa-exclamation-triangle sol-icon"></i><div><b>Overloaded by ${Math.abs(load.rem)} slots!</b><br>Solution: Reduce Lecture count by ${Math.abs(load.rem)} OR increase parallel batches for practicals.</div></div>`;
+                else if (load.rem < 3) solHtml = `<div class="sol-box"><i class="fas fa-info-circle sol-icon"></i><div><b>Tight Schedule!</b> Only ${load.rem} slots remaining. Ensure faculty availability matches these slots.</div></div>`;
+                const isCol = c.collapsed;
+                return `
+                <div class="fsp-card" data-idx="${i}">
+                    <div class="fsp-ch">
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <i class="fas fa-grip-vertical drag-handle" draggable="true" ondragstart="FSP.drag(event,'c',${i})"></i>
+                            <span onclick="FSP.togClass(${i})" style="cursor:pointer; display:flex; align-items:center; gap:8px;">
+                                <span style="font-size:22px; font-weight:800; color:var(--c-text);">${c.name}</span>
+                                <span style="font-weight:normal; color:#64748b; font-size:12px;">(${c.batches.join(',')})</span>
+                                <i id="chev-${i}" class="fas fa-chevron-${isCol?'down':'up'}" style="font-size:14px; color:var(--c-pri);"></i>
+                            </span>
+                            <span style="background:#f1f5f9; border:1px solid #cbd5e1; padding:4px 10px; border-radius:4px; font-size:11px; color:#475569; font-weight:600;">${info}</span>
+                        </div>
+                        <button onclick="FSP.delClass(${i})" class="fsp-btn btn-d btn-icon" title="Delete Class"><i class="fas fa-trash"></i></button>
+                    </div>
+                    <div id="cc-body-${i}" class="fsp-cc ${isCol?'hidden':''}">
+                        <table class="fsp-tbl" style="margin-bottom:15px;">
+                            <thead><tr><th width="30"></th><th>Subject (S)</th><th width="70">Type</th><th width="60">Cnt</th><th width="120">Prof</th><th width="80">Batch</th><th width="80">Rm</th><th width="70" align="center">Action</th></tr></thead>
+                            <tbody>
+                                ${ls.map((s,si) => `
+                                <tr data-idx="${si}" ondragover="FSP.over(event)" ondrop="FSP.drop(event,'s',null,${i})">
+                                    <td align="center"><i class="fas fa-grip-vertical drag-handle" draggable="true" ondragstart="FSP.drag(event,'s',${si},${i})"></i></td>
+                                    <td><input value="${s.name}" onchange="FSP.updS(${i},${si},'name',this.value)" class="fsp-inp" style="width:100%"></td>
+                                    <td><select onchange="FSP.updS(${i},${si},'type',this.value)" class="fsp-inp" style="width:100%"><option value="L" ${s.type=='L'?'selected':''}>L</option><option value="P" ${s.type=='P'?'selected':''}>P</option></select></td>
+                                    <td><input type="number" value="${s.count}" onchange="FSP.updS(${i},${si},'count',this.value)" class="fsp-inp" style="width:100%"></td>
+                                    <td><select onchange="FSP.updS(${i},${si},'prof',this.value)" class="fsp-inp" style="width:100%">${this.optP(s.prof)}</select></td>
+                                    <td><select onchange="FSP.updS(${i},${si},'batch',this.value)" class="fsp-inp" style="width:100%">${['All',...c.batches].map(b=>`<option ${s.batch==b?'selected':''}>${b}</option>`).join('')}</select></td>
+                                    <td><input value="${s.room||''}" onchange="FSP.updS(${i},${si},'room',this.value)" class="fsp-inp" style="width:100%"></td>
+                                    <td align="center">
+                                        <div style="display:flex; justify-content:center; gap:4px;">
+                                            <button class="fsp-btn btn-icon btn-s" onclick="FSP.dupS(${i},${si})" title="Duplicate"><i class="far fa-copy" style="color:var(--c-pri);"></i></button>
+                                            <button class="fsp-btn btn-icon btn-s" onclick="FSP.delS(${i},${si})" title="Delete"><i class="fas fa-trash" style="color:var(--c-danger);"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>`).join('')}
+                            </tbody></table>
+                        <button onclick="FSP.addS(${i})" class="fsp-btn btn-s" style="width:100%; justify-content:center; margin-bottom:10px;">+ Add Subject</button>
+                        <div class="load-info-box">
+                            <div class="li-row"><span>Available Slots (Capacity)</span><span class="li-val">${capacity}</span></div>
+                            <div class="li-row"><span>Lecture Slots Occupied</span><span class="li-val">${load.l}</span></div>
+                            <div class="li-row"><span>Practical Hours (Total)</span><span class="li-val">${load.pRaw}h</span></div>
+                            <div class="li-row"><span>Effective Practical Slots (Optimization)</span><span class="li-val" style="color:#059669;">${load.pGrid} slots</span></div>
+                            <div style="color:#64748b; font-size:11px; font-style:italic;">(Calculation: ${load.pRaw} total hours ÷ ${load.bCount} batches = ${load.pGrid} grid slots approx.)</div>
+                            <div class="li-row" style="margin-top:8px; border-top:1px solid #cbd5e1; padding-top:6px;"><span>Total Grid Slots Used</span><span class="li-val ${load.rem<0?'stat-bad':''}">${load.totalGrid}</span></div>
+                            ${solHtml}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        toggleBusy(e, i) { e.stopPropagation(); if (this.activeBusy === i) this.activeBusy = -1; else this.activeBusy = i; this.render(); }
+        genBusyGrid(idx) {
+            const days = this.db.days;
+            const slots = this.db.slots;
+            const p = this.db.profs[idx];
+            if(!p.busy) p.busy = {};
+            let html = `<table class="busy-grid"><thead><tr><th style="width:100px;">Time</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>`;
+            html += slots.map((s, si) => {
+                if(s.type=='B') return `<tr><td style="background:#f1f5f9; font-weight:700; font-size:11px;">${this.fmtTime(s.t)}</td><td colspan="${days.length}" style="background:#e2e8f0; text-align:center; color:#94a3b8; font-size:11px;">BREAK</td></tr>`;
+                const cells = days.map(d => {
+                    const isBusy = p.busy[d] && p.busy[d].includes(si);
+                    return `<td class="${isBusy ? 'busy-cell' : 'avail-cell'}" onclick="FSP.togBusy('${d}', ${si}, ${idx})">${isBusy ? 'BUSY' : ''}</td>`;
+                }).join('');
+                return `<tr><td style="background:#f8fafc; font-weight:600; font-size:11px;">${this.fmtTime(s.t)}</td>${cells}</tr>`;
+            }).join('');
+            return html + `</tbody></table>`;
+        }
+        togBusy(d, si, pIdx) { const p = this.db.profs[pIdx]; if(!p.busy) p.busy = {}; if(!p.busy[d]) p.busy[d] = []; const idx = p.busy[d].indexOf(si); if(idx > -1) p.busy[d].splice(idx, 1); else p.busy[d].push(si); this.render(); }
+        addSync() { const n = document.getElementById('sync-grp-n').value; const s = document.getElementById('sync-sub-n').value; const selected = Array.from(document.querySelectorAll('.sync-cls-chk:checked')).map(x=>x.value); if(!n || !s || selected.length < 2) { alert("Please provide a Group Name, Subject Name, and select at least 2 classes."); return; } this.db.common.push({ name:n, sub:s, classes:selected }); this.save(); this.render(); }
+        delSync(i) { if(confirm("Delete this sync group?")) { this.db.common.splice(i,1); this.save(); this.render(); } }
+        toggleSync(i) { if (this.activeSync === i) this.activeSync = -1; else this.activeSync = i; this.render(); }
+        getProfsForSync(grp) { let profIds = new Set(); grp.classes.forEach(cName => { const allocs = this.db.alloc[cName] || []; const subs = allocs.filter(s => s.name.trim().toLowerCase() === grp.sub.trim().toLowerCase()); subs.forEach(s => { if(s.prof) profIds.add(s.prof); }); }); return Array.from(profIds); }
+        genSyncGrid(idx) {
+            const days = this.db.days;
+            const slots = this.db.slots;
+            const grp = this.db.common[idx];
+            const involvedProfs = this.getProfsForSync(grp);
+            let html = `<table class="busy-grid"><thead><tr><th style="width:100px;">Time</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>`;
+            html += slots.map((s, si) => {
+                if(s.type=='B') return `<tr><td style="background:#f1f5f9; font-weight:700; font-size:11px;">${this.fmtTime(s.t)}</td><td colspan="${days.length}" style="background:#e2e8f0; text-align:center; color:#94a3b8; font-size:11px;">BREAK</td></tr>`;
+                const cells = days.map(d => {
+                    let isBlocked = false;
+                    for(let pid of involvedProfs) { const pObj = this.db.profs.find(p => p.id === pid); if(pObj && pObj.busy && pObj.busy[d] && pObj.busy[d].includes(si)) { isBlocked = true; break; } }
+                    const isSelected = grp.fixed && grp.fixed.some(f => f.d === d && f.s === si);
+                    let cellClass = 'avail-cell'; let cellText = ''; let action = `onclick="FSP.setSyncSlot('${d}', ${si}, ${idx})"`;
+                    if(isBlocked) { cellClass = 'sync-blocked'; cellText = 'BLOCKED'; action = ''; } else if (isSelected) { cellClass = 'sync-fixed'; cellText = '<i class="fas fa-check"></i>'; }
+                    return `<td class="${cellClass}" ${action}>${cellText}</td>`;
+                }).join('');
+                return `<tr><td style="background:#f8fafc; font-weight:600; font-size:11px;">${this.fmtTime(s.t)}</td>${cells}</tr>`;
+            }).join('');
+            return html + `</tbody></table>`;
+        }
+        setSyncSlot(d, s, gIdx) { const grp = this.db.common[gIdx]; if(!grp.fixed) grp.fixed = []; if(!Array.isArray(grp.fixed)) grp.fixed = [grp.fixed]; const idx = grp.fixed.findIndex(f => f.d === d && f.s === s); if(idx > -1) { grp.fixed.splice(idx, 1); } else { grp.fixed.push({ d: d, s: s }); } const dayMap = {}; this.db.days.forEach((day, i) => dayMap[day] = i); grp.fixed.sort((a,b) => { if(dayMap[a.d] !== dayMap[b.d]) return dayMap[a.d] - dayMap[b.d]; return a.s - b.s; }); this.save(); this.render(); }
+        drag(e, t, i, p=null) { e.stopPropagation(); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', JSON.stringify({t,i,p})); const row = e.target.closest('tr') || e.target.closest('.fac-chip') || e.target.closest('.fsp-card'); if(row) e.dataTransfer.setDragImage(row, 0, 0); }
+        over(e) { e.preventDefault(); e.stopPropagation(); const target = e.target.closest('[data-idx]'); if(target) { target.classList.add('drop-tgt'); e.dataTransfer.dropEffect = 'move'; } }
+        drop(e, t, i_forced=null, p_forced=null) { e.preventDefault(); e.stopPropagation(); document.querySelectorAll('.drop-tgt').forEach(x=>x.classList.remove('drop-tgt')); let d; try { d = JSON.parse(e.dataTransfer.getData('text/plain')); } catch(ex) { return; } if(d.t !== t) return; let targetEl = e.target.closest('[data-idx]'); if(!targetEl) return; let targetIdx = parseInt(targetEl.getAttribute('data-idx')); const moveItem = (arr, from, to) => { if(from === to) return; const item = arr[from]; arr.splice(from, 1); if (from < to) to--; arr.splice(to, 0, item); }; if(t === 'c') moveItem(this.db.classes, d.i, targetIdx); else if(t === 's') { const srcClassIdx = d.p; const targetClassIdx = p_forced; if(srcClassIdx !== targetClassIdx) return; const list = this.db.alloc[this.db.classes[srcClassIdx].name]; moveItem(list, d.i, targetIdx); } else if(t === 'p') moveItem(this.db.profs, d.i, targetIdx); this.save(); this.render(); }
+        togClass(i) { const body = document.getElementById(`cc-body-${i}`); const icon = document.getElementById(`chev-${i}`); if(body) body.classList.toggle('hidden'); this.db.classes[i].collapsed = body.classList.contains('hidden'); if(icon) icon.className = `fas fa-chevron-${this.db.classes[i].collapsed?'down':'up'}`; this.save(); }
+        editP(i) { const p = this.db.profs[i]; const nn = prompt("Edit Name:", p.name); if(nn===null) return; const ns = prompt("Edit Code:", p.short); if(ns===null) return; if(nn) p.name=nn; if(ns) p.short=ns; this.save(); this.render(); }
+        updOrg(k,v) { this.db.org[k]=v; this.save(); this.render(); }
+        togDay(d,t) { const k = t=='on'?'days':'half'; if(this.db[k].includes(d)) this.db[k]=this.db[k].filter(x=>x!=d); else this.db[k].push(d); if(t=='on') this.db.days.sort((a,b)=>DAYS.indexOf(a)-DAYS.indexOf(b)); this.save(); this.render(); }
+        setS(i,k,v) { this.db.slots[i][k]=v; this.save(); }
+        addSlot() { this.db.slots.push({t:"",type:"A",off:false}); this.render(); this.save(); }
+        delSlot(i) { this.db.slots.splice(i,1); this.render(); this.save(); }
+        addProf() { const n=document.getElementById('new-p-n').value, c=document.getElementById('new-p-c').value; if(n) { this.db.profs.push({id:'P'+Date.now(), name:n, short:c||n.substr(0,3), busy:{}}); this.save(); this.render(); } }
+        delP(i) { if(confirm("Delete faculty?")) { this.db.profs.splice(i,1); this.save(); this.render(); } }
+        addClass() { const n=document.getElementById('new-c-n').value, b=document.getElementById('new-c-b').value; if(n) { this.db.classes.push({name:n, batches:b?b.split(','):['All'], collapsed:false}); this.db.alloc[n]=[]; this.save(); this.render(); } }
+        delClass(i) { if(confirm('Delete class?')) { delete this.db.alloc[this.db.classes[i].name]; this.db.classes.splice(i,1); this.save(); this.render(); } }
+        addS(i) { this.db.alloc[this.db.classes[i].name].push({name:"Sub",type:"L",count:3,prof:"",batch:"All"}); this.save(); this.render(); }
+        delS(ci,si) { if(!this.db.classes[ci]) return; this.db.alloc[this.db.classes[ci].name].splice(si,1); this.save(); this.render(); }
+        dupS(ci,si) { const x=JSON.parse(JSON.stringify(this.db.alloc[this.db.classes[ci].name][si])); this.db.alloc[this.db.classes[ci].name].splice(si+1,0,x); this.save(); this.render(); }
+        updS(ci,si,k,v) { if(k=='count') v=parseInt(v)||1; this.db.alloc[this.db.classes[ci].name][si][k]=v; this.save(); if(k=='count'||k=='type'||k=='batch') this.render(); }
+        optP(id) { return '<option value="">--</option>'+this.db.profs.map(p=>`<option value="${p.id}" ${p.id==id?'selected':''}>${p.name}</option>`); }
+        getCap() { let c=0; this.db.days.forEach(d=>this.db.slots.forEach(s=>{ if(s.type=='A' && !(this.db.half.includes(d) && s.off)) c++; })); return c; }
+        calcLoad(c, cap) { const ls = this.db.alloc[c]||[], cls = this.db.classes.find(x=>x.name==c); let l=0, pRaw=0; ls.forEach(s => { const h = s.count * (s.type=='P'?2:1); if(s.type=='L') l+=h; else pRaw+=h; }); const batches = cls.batches.filter(b=>b!='All').length || 1; const pGrid = Math.ceil(pRaw / batches); const totalGrid = l + pGrid; const rem = cap - totalGrid; const pct = (totalGrid / cap) * 100; return { l, pRaw, pGrid, totalGrid, bCount: batches, rem, pct }; }
+        fmtTime(t) { return t.replace('-', '<br>to<br>'); }
+
+        async gen() {
+            document.getElementById('fsp-load').classList.remove('hidden');
+            setTimeout(() => {
+                let best = null, minUnassigned = Infinity;
+                const iterations = 150; 
+                for(let i=0; i<iterations; i++) {
+                    const r = this.solve();
+                    if(r.bad.length < minUnassigned) { minUnassigned = r.bad.length; best = r; }
+                    if(minUnassigned === 0) break;
+                }
+                this.tt = best.tt;
+                localStorage.setItem('fsp_v142_tt', JSON.stringify(this.tt));
+                this.renderTT();
+                document.getElementById('fsp-load').classList.add('hidden');
+                const eb = document.getElementById('out-err'), ebb = document.getElementById('out-err-body');
+                if(minUnassigned > 0) {
+                    eb.classList.remove('hidden');
+                    ebb.innerHTML = `${best.bad.map(x=>`<tr><td>${x.c}</td><td>${x.n}</td><td>${x.b}</td><td>${x.pName||'-'}</td><td style="color:var(--c-danger);">${x.r}</td></tr>`).join('')}`;
+                } else eb.classList.add('hidden');
+            }, 100);
+        }
+
+        solve() {
+            const days = this.db.days; const slots = this.db.slots; const tt = {}; const pBusy = {}; const rBusy = {};
+            const profLoad = {};
+            
+            // Fix for getProfName error: capture local reference or use arrow functions
+            const localProfs = this.db.profs;
+            const getPName = (id) => {
+                const p = localProfs.find(x => x.id == id);
+                return p ? p.name : 'TBA';
+            };
+
+            this.db.classes.forEach(c => { const list = this.db.alloc[c.name]||[]; list.forEach((item, idx) => { 
+                if(item.prof) { 
+                    const dur = item.type === 'P' ? 2 : 1; 
+                    profLoad[item.prof] = (profLoad[item.prof] || 0) + (item.count * dur); 
+                }
+            }); });
+
+            // Initialize Grid
+            this.db.classes.forEach(c => { tt[c.name] = {}; days.forEach(d => tt[c.name][d] = new Array(slots.length).fill(null).map(() => [])); });
+            this.db.profs.forEach(p => { pBusy[p.id] = {}; days.forEach(d => { pBusy[p.id][d] = new Set(); if(p.busy && p.busy[d]) p.busy[d].forEach(s => pBusy[p.id][d].add(s)); }); });
+            days.forEach(d => rBusy[d] = {});
+            
+            // Helper: Is Day Busy With Practical for Class?
+            const isDayBusyWithPractical = (cName, d) => {
+                return tt[cName][d].some(slot => slot.some(s => s.type === 'P'));
+            };
+
+            const isValid = (cName, d, s, prof, room, type, batch) => {
+                if(slots[s].type === 'B') return false;
+                if(this.db.half.includes(d) && slots[s].off) return false;
+                const sess = tt[cName][d][s];
+                if (sess.some(x => x.type === 'L')) return false;
+                if (type === 'L' && sess.length > 0) return false;
+                if (type === 'P') { if (batch === 'All' && sess.length > 0) return false; if (batch !== 'All' && sess.some(x => x.batch === batch || x.batch === 'All')) return false; }
+                if(prof && pBusy[prof] && pBusy[prof][d].has(s)) return false;
+                if(room && rBusy[d][room] && rBusy[d][room].has(s)) return false;
+                return true;
+            };
+            const book = (cName, d, s, item) => { tt[cName][d][s].push(item); if(item.prof) pBusy[item.prof][d].add(s); if(item.room) { if(!rBusy[d][item.room]) rBusy[d][item.room] = new Set(); rBusy[d][item.room].add(s); } };
+            const unassigned = []; const processedCommon = new Set();
+            
+            // PHASE 1: Sync Groups
+            if(this.db.common && this.db.common.length > 0) {
+                this.db.common.forEach(grp => {
+                    const instances = []; grp.classes.forEach(cName => { const ls = this.db.alloc[cName] || []; ls.forEach((item, idx) => { if(item.name.toLowerCase() === grp.sub.toLowerCase() && item.type === 'L') { for(let k=0; k<(parseInt(item.count)||1); k++) { instances.push({c:cName, item:item, uid:`${cName}-${idx}-${k}`}); } } }); });
+                    const maxLec = 10; const fixedList = Array.isArray(grp.fixed) ? grp.fixed : (grp.fixed ? [grp.fixed] : []);
+                    for(let i=0; i<maxLec; i++) {
+                        let bundle = []; grp.classes.forEach(cName => { const found = instances.filter(x => x.c === cName && !processedCommon.has(x.uid))[0]; if(found) { bundle.push(found); } });
+                        if(bundle.length === 0) break; 
+                        let placed = false;
+                        if(fixedList.length > i) { const fix = fixedList[i]; let allOk = true; bundle.forEach(b => { if(!isValid(b.c, fix.d, fix.s, b.item.prof, b.item.room, 'L', b.item.batch)) allOk = false; }); if(allOk) { bundle.forEach(b => { book(b.c, fix.d, fix.s, b.item); processedCommon.add(b.uid); }); placed = true; } }
+                        if(!placed) { const dOrder = [...days].sort(()=>Math.random()-0.5); for(let d of dOrder) { if(placed) break; for(let s=0; s<slots.length; s++) { if(placed) break; let allCompatible = true; for(let b of bundle) { if(!isValid(b.c, d, s, b.item.prof, b.item.room, 'L', b.item.batch)) { allCompatible = false; break; } } if(allCompatible) { bundle.forEach(b => { book(b.c, d, s, b.item); processedCommon.add(b.uid); }); placed = true; } } } }
+                        if(!placed) { bundle.forEach(b => { unassigned.push({c:b.c, n:b.item.name, b:b.item.batch, r:"Sync Fail", pName:getPName(b.item.prof)}); processedCommon.add(b.uid); }); }
+                    }
+                });
+            }
+            
+            // PHASE 2: PARALLEL PRACTICALS (SUPER BLOCKS)
+            this.db.classes.forEach(c => {
+                // 1. Organize tasks by batch
+                const batchQueues = {};
+                const cls = this.db.classes.find(cl => cl.name === c.name);
+                const batches = cls.batches.filter(b => b !== 'All'); // Specific batches only
+                if (batches.length === 0) return;
+                
+                batches.forEach(b => batchQueues[b] = []);
+                
+                // Fill queues with P tasks
+                const allocs = this.db.alloc[c.name] || [];
+                allocs.forEach((item, idx) => {
+                    if(item.type === 'P' && item.batch !== 'All') {
+                         const count = parseInt(item.count) || 1;
+                         for(let k=0; k<count; k++) {
+                             const uid = `${c.name}-${idx}-${k}`;
+                             if(!processedCommon.has(uid)) { // skip if handled by Sync
+                                 batchQueues[item.batch].push({ ...item, uid, c: c.name });
+                             }
+                         }
+                    }
+                });
+
+                // 2. Form strictly parallel groups
+                const parallelGroups = [];
+                
+                // Helper to find a set
+                const findSet = () => {
+                    const primaryBatch = batches[0];
+                    if (batchQueues[primaryBatch].length === 0) return null; 
+                    
+                    for (let i = 0; i < batchQueues[primaryBatch].length; i++) {
+                        const rootTask = batchQueues[primaryBatch][i];
+                        
+                        const potentialGroup = [rootTask];
+                        const usedRooms = new Set(rootTask.room ? [rootTask.room] : []);
+                        const usedProfs = new Set(rootTask.prof ? [rootTask.prof] : []);
+                        
+                        let possible = true;
+                        const indicesToRemove = {[primaryBatch]: i};
+
+                        for (let bIdx = 1; bIdx < batches.length; bIdx++) {
+                            const b = batches[bIdx];
+                            let foundPartner = false;
+                            
+                            for (let j = 0; j < batchQueues[b].length; j++) {
+                                const candidate = batchQueues[b][j];
+                                const rC = candidate.room;
+                                const pC = candidate.prof;
+                                
+                                if (rC && usedRooms.has(rC)) continue;
+                                if (pC && usedProfs.has(pC)) continue;
+                                
+                                potentialGroup.push(candidate);
+                                if (rC) usedRooms.add(rC);
+                                if (pC) usedProfs.add(pC);
+                                indicesToRemove[b] = j;
+                                foundPartner = true;
+                                break;
+                            }
+                            
+                            if (!foundPartner) {
+                                possible = false;
+                                break; 
+                            }
+                        }
+
+                        if (possible) {
+                            Object.keys(indicesToRemove).forEach(bKey => {
+                                batchQueues[bKey].splice(indicesToRemove[bKey], 1);
+                            });
+                            return potentialGroup;
+                        }
+                    }
+                    return null; 
+                };
+
+                let group;
+                while ((group = findSet())) {
+                    parallelGroups.push(group);
+                }
+                
+                // NO PARTIAL GROUPS ALLOWED.
+                // Any leftovers in batchQueues stay there and will be reported as Unassigned.
+                // This guarantees "No batch free" policy.
+
+                // 3. Schedule Groups
+                parallelGroups.forEach(group => {
+                    const dOrder = [...days].sort(()=>Math.random()-0.5);
+                    let placed = false;
+                    
+                    for(let d of dOrder) {
+                        if(placed) break;
+                        
+                        // CONSTRAINT: 1 Practical Block Per Day
+                        if (isDayBusyWithPractical(c.name, d)) continue;
+
+                        for(let s=0; s<slots.length-1; s++) { 
+                            if(placed) break;
+                            if(slots[s].type === 'B' || slots[s+1].type === 'B') continue;
+                            
+                            let allValid = true;
+                            for(let task of group) {
+                                if (!isValid(task.c, d, s, task.prof, task.room, 'P', task.batch) ||
+                                    !isValid(task.c, d, s+1, task.prof, task.room, 'P', task.batch)) {
+                                    allValid = false;
+                                    break;
+                                }
+                            }
+                            
+                            if(allValid) {
+                                group.forEach(task => {
+                                    book(task.c, d, s, {...task, s:1}); 
+                                    book(task.c, d, s+1, {...task, c:1}); 
+                                    processedCommon.add(task.uid);
+                                });
+                                placed = true;
+                            }
+                        }
+                    }
+                    
+                    if(!placed) {
+                        group.forEach(task => {
+                            unassigned.push({c:task.c, n:task.name, b:task.batch, r:"Parallel Fail", pName:getPName(task.prof)});
+                            processedCommon.add(task.uid);
+                        });
+                    }
+                });
+            });
+
+            // PHASE 3: REMAINING LECTURES
+            let taskPool = [];
+            this.db.classes.forEach(c => { const ls = this.db.alloc[c.name] || []; ls.forEach((item, idx) => { const count = parseInt(item.count) || 1; for(let k=0; k<count; k++) { const uid = `${c.name}-${idx}-${k}`; if(processedCommon.has(uid)) continue; 
+            let weight = 0; if(item.prof) { const load = profLoad[item.prof] || 0; weight += (load * 20); } weight += Math.random(); 
+            taskPool.push({ c: c.name, item: item, uid: uid, weight: weight, k: k }); } }); });
+            
+            taskPool.sort((a,b) => b.weight - a.weight);
+
+            taskPool.forEach(task => {
+                const { c, item } = task; let placed = false; let candidateSlots = [];
+                const dOrder = [...days].sort(()=>Math.random()-0.5);
+                for(let d of dOrder) { 
+                    if(placed) break;
+                    for(let s=0; s<slots.length; s++) { 
+                        if (isValid(c, d, s, item.prof, item.room, 'L', item.batch)) {
+                             book(c, d, s, item);
+                             placed = true;
+                             break;
+                        }
+                    } 
+                }
+                if(!placed) { let r = "Conflict"; if(item.prof && pBusy[item.prof]) r = "Prof Busy"; unassigned.push({c:c, n:item.name, b:item.batch, r:r, pName:getPName(item.prof)}); }
+            });
+            return { tt, bad: unassigned };
+        }
+
+        getProfShort(id) { return this.db.profs.find(p=>p.id==id)?.short || 'TBA'; }
+        getProfName(id) { return this.db.profs.find(p=>p.id==id)?.name || 'TBA'; }
+
+        renderTT() {
+            const days = this.db.days; const slots = this.db.slots; const format = this.db.org.format || "TimeDays";
+            if(!this.tt || Object.keys(this.tt).length === 0) { document.getElementById('out-tt').innerHTML = '<div style="padding:40px; text-align:center; color:#64748b;">No timetable generated yet.</div>'; return; }
+            
+            document.getElementById('out-tt').innerHTML = this.db.classes.map((c, idx) => {
+                let tableHtml = '';
+                if (format === 'DaysTime') {
+                    // DAYS VS TIME FORMAT
+                    let header = `<thead><tr><th style="width:100px;">Day</th>${slots.map(s => `<th>${this.fmtTime(s.t)}${s.type==='B'?'<br><span style="font-size:10px">(BREAK)</span>':''}</th>`).join('')}</tr></thead><tbody>`;
+                    let body = days.map(d => {
+                        let row = `<tr><td class="col-time">${d}</td>`;
+                        let skipCount = 0;
+                        slots.forEach((s, sIdx) => {
+                            if(skipCount > 0) { skipCount--; return; }
+                            if(s.type === 'B') { row += `<td style="background:#e2e8f0; text-align:center; color:#94a3b8;">///</td>`; return; }
+                            if(this.db.half.includes(d) && s.off) { row += `<td style="background:#f8fafc;"></td>`; return; }
+                            
+                            const sess = (this.tt[c.name]&&this.tt[c.name][d]) ? this.tt[c.name][d][sIdx] : [];
+                            // Horizontal Merge Logic for Practicals in DaysTime format
+                            let isStartPrac = sess && sess.length > 0 && sess.every(x => x.type === 'P' && x.s === 1);
+                            if (isStartPrac && sIdx < slots.length - 1 && slots[sIdx+1].type === 'A') {
+                                skipCount = 1;
+                                row += `<td colspan="2" style="background-color:var(--c-acc-l); border:1px solid #cbd5e1;">${sess.map(x=>this.getCellContent(x)).join('')}</td>`;
+                            } else {
+                                const isLect = sess && sess.length > 0 && sess[0].type === 'L';
+                                row += `<td style="${isLect ? 'background-color:var(--c-pri-l);' : ''}">${sess ? sess.map(x=>this.getCellContent(x)).join('') : ''}</td>`;
+                            }
+                        });
+                        return row + '</tr>';
+                    }).join('');
+                    tableHtml = `<table class="tt-tbl">${header}${body}</tbody></table>`;
+                } else {
+                    // TIME VS DAYS FORMAT (Default)
+                    let skipFlags = new Array(days.length).fill(false);
+                    const rows = slots.map((s,i) => {
+                        if(s.type=='B') { skipFlags.fill(false); return `<tr><td class="col-time">${this.fmtTime(s.t)}</td><td colspan="${days.length}" style="text-align:center; background:#e2e8f0; color:#94a3b8; font-weight:600;">BREAK</td></tr>`; }
+                        const cells = days.map((d, dIdx) => {
+                            if(skipFlags[dIdx]) { skipFlags[dIdx]=false; return ''; }
+                            const sess = (this.tt[c.name]&&this.tt[c.name][d]) ? this.tt[c.name][d][i] : [];
+                            let doMerge = false;
+                            if(sess && sess.length > 0 && sess.every(x => x.type === 'P' && x.s === 1)) { if (i < slots.length - 1 && slots[i+1].type === 'A') doMerge = true; }
+                            if(doMerge) { skipFlags[dIdx] = true; return `<td rowspan="2" style="background-color:var(--c-acc-l); vertical-align:middle; border:1px solid #cbd5e1;">${sess.map(x=>this.getCellContent(x)).join('')}</td>`; }
+                            if(this.db.half.includes(d) && s.off) return `<td style="background:#f8fafc;"></td>`;
+                            const isLect = sess && sess.length > 0 && sess[0].type === 'L';
+                            return `<td style="${isLect ? 'background-color:var(--c-pri-l);' : ''}">${sess ? sess.map(x=>this.getCellContent(x)).join('') : ''}</td>`;
+                        }).join('');
+                        return `<tr><td class="col-time">${this.fmtTime(s.t)}</td>${cells}</tr>`;
+                    }).join('');
+                    tableHtml = `<table class="tt-tbl"><thead><tr><th style="width:100px;">Time</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+                }
+                return `<div class="fsp-card"><div class="fsp-ch"><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:22px; font-weight:800;">${c.name}</span><i onclick="FSP.togView(${idx})" class="fas fa-chevron-up" style="cursor:pointer; color:#4f46e5;"></i></div><button onclick="FSP.expC(${idx})" class="fsp-btn btn-s"><i class="fas fa-file-word"></i> Export</button></div><div id="view-body-${idx}" class="fsp-cc" style="padding:0;">${tableHtml}</div></div>`;
+            }).join('');
+            this.calcStats();
+        }
+
+        togView(idx) {
+            const el = document.getElementById(`view-body-${idx}`);
+            if(el) el.classList.toggle('hidden');
+        }
+
+        calcStats() {
+            const stats = {}; this.db.profs.forEach(p=>stats[p.id]={l:0, p:0});
+            if(!this.tt) return;
+            this.db.days.forEach(d => { this.db.slots.forEach((s,i) => { if(s.type=='B') return; this.db.classes.forEach(c => { const classData = this.tt[c.name]; if(classData && classData[d] && classData[d][i]) { classData[d][i].forEach(x => { if(x.prof && stats[x.prof]) { if(x.type=='L') stats[x.prof].l++; else stats[x.prof].p++; } }); } }); }); });
+            document.getElementById('out-stats-body').innerHTML = this.db.profs.map(p => { const d = stats[p.id]; const tot = d.l + d.p; return `<tr><td><b>${p.name}</b> <span style="color:#64748b; font-size:0.9em">(${p.short})</span></td><td align="center">${d.l}</td><td align="center">${d.p}</td><td align="center"><b>${tot}</b></td><td align="right">${tot>18?'Over':'OK'}</td></tr>`; }).join('');
+            document.getElementById('out-stats').classList.remove('hidden');
+        }
+
+        renderMaster() {
+            const days = this.db.days; const slots = this.db.slots; const format = this.db.org.format || "TimeDays";
+            if(!this.tt || Object.keys(this.tt).length === 0) { document.getElementById('out-master').innerHTML = '<div style="padding:20px; text-align:center; color:#64748b;">No timetable generated yet.</div>'; return; }
+            
+            let tableHtml = '';
+            if (format === 'DaysTime') {
+                let header = `<thead><tr><th style="width:100px;">Day</th>${slots.map(s => `<th>${this.fmtTime(s.t)}</th>`).join('')}</tr></thead><tbody>`;
+                let body = days.map(d => {
+                    let row = `<tr><td class="col-time">${d}</td>`;
+                    slots.forEach((s, sIdx) => {
+                        if(s.type === 'B') { row += `<td class="break">///</td>`; return; }
+                        let allSess = []; this.db.classes.forEach(c => { const cd = this.tt[c.name]; if(cd && cd[d] && cd[d][sIdx]) { cd[d][sIdx].forEach(x => allSess.push({...x, c: c.name})); } });
+                        allSess.sort((a,b) => a.c.localeCompare(b.c));
+                        const content = allSess.map(x => `<div style="border-bottom:1px dashed #ccc; margin-bottom:2px;"><b>[${x.c}]</b> ${x.name} (${x.type})</div>`).join('');
+                        row += `<td style="vertical-align:top; font-size:11px;">${content}</td>`;
+                    });
+                    return row + '</tr>';
+                }).join('');
+                tableHtml = `<table class="tt-tbl">${header}${body}</tbody></table>`;
+            } else {
+                const rows = slots.map((s,i) => {
+                    if(s.type=='B') return `<tr><td class="col-time">${this.fmtTime(s.t)}</td><td colspan="${days.length}" style="text-align:center; background:#e2e8f0; color:#94a3b8; font-weight:600;">BREAK</td></tr>`;
+                    const cells = days.map(d => {
+                        let allSess = []; this.db.classes.forEach(c => { const cd = this.tt[c.name]; if(cd && cd[d] && cd[d][i]) { cd[d][i].forEach(x => allSess.push({...x, c: c.name})); } });
+                        allSess.sort((a,b) => a.c.localeCompare(b.c));
+                        const cellContent = allSess.map(x => `<div style="margin-bottom:4px; padding-bottom:4px; border-bottom:1px dashed #94a3b8;"><span style="font-weight:bold; color:#475569;">[${x.c}]</span><span style="font-weight:bold;">${x.name}</span><span style="color:${x.type=='P'?'#065f46':'#4f46e5'}; font-weight:bold; font-size:10px;">[${x.type}]</span>${x.batch!='All' ? `<span class="cc-badge-dark">${x.batch}</span>` : ''}<span>${this.getProfShort(x.prof)}</span>${x.room ? `<span style="font-size:10px;">📍</span><span class="cc-badge-dark">${x.room}</span>` : ''}</div>`).join('');
+                        return `<td style="vertical-align:top;">${cellContent}</td>`;
+                    }).join('');
+                    return `<tr><td class="col-time">${this.fmtTime(s.t)}</td>${cells}</tr>`;
+                }).join('');
+                tableHtml = `<table class="tt-tbl"><thead><tr><th style="width:100px;">Time</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+            }
+            document.getElementById('out-master').innerHTML = tableHtml;
+        }
+
+        renderFac() {
+            const pid = document.getElementById('sel-fac').value;
+            if(!pid) { document.getElementById('sel-fac').innerHTML = this.db.profs.map(p=>`<option value="${p.id}">${p.name}</option>`).join(''); return; }
+            
+            const days = this.db.days; 
+            const slots = this.db.slots; 
+            const format = this.db.org.format || "TimeDays";
+            
+            if(!this.tt || Object.keys(this.tt).length === 0) { document.getElementById('out-fac').innerHTML = '<div style="padding:20px; text-align:center; color:#64748b;">No timetable generated yet.</div>'; return; }
+            
+            const pObj = this.db.profs.find(p=>p.id===pid);
+            const busyMap = pObj ? (pObj.busy || {}) : {};
+            
+            let tableHtml = '';
+
+            if (format === 'DaysTime') {
+                // Days vs Time
+                let header = `<thead><tr><th style="width:100px;">Day</th>${slots.map(s => `<th>${this.fmtTime(s.t)}${s.type==='B'?'<br><span style="font-size:10px">(BREAK)</span>':''}</th>`).join('')}</tr></thead><tbody>`;
+                
+                let body = days.map(d => {
+                    let row = `<tr><td class="col-time">${d}</td>`;
+                    let skipCount = 0;
+                    
+                    slots.forEach((s, sIdx) => {
+                        if(skipCount > 0) { skipCount--; return; }
+                        
+                        if(s.type === 'B') { row += `<td style="background:#e2e8f0; text-align:center; color:#94a3b8;">///</td>`; return; }
+                        
+                        if (busyMap[d] && busyMap[d].includes(sIdx)) { 
+                            row += `<td style="background:#fee2e2; color:#b91c1c; font-weight:800; text-align:center; font-size:11px;">BUSY</td>`; 
+                            return; 
+                        }
+
+                        // Find session for this prof
+                        const mySess = []; 
+                        this.db.classes.forEach(c => { 
+                            const cd = this.tt[c.name]; 
+                            if(cd && cd[d] && cd[d][sIdx]) {
+                                cd[d][sIdx].forEach(x => { if(x.prof==pid) mySess.push({...x, c:c.name}); }); 
+                            }
+                        });
+
+                        // Logic for colspan if Practical starts here and continues
+                        let isStartPrac = mySess.length > 0 && mySess.every(x => x.type === 'P' && x.s === 1);
+                        if (isStartPrac && sIdx < slots.length - 1 && slots[sIdx+1].type === 'A') {
+                            skipCount = 1;
+                            row += `<td colspan="2" style="background-color:var(--c-acc-l); border:1px solid #cbd5e1;">${mySess.map(x => this.getCellContent(x, true)).join('')}</td>`;
+                        } else {
+                            const isLect = mySess.length > 0 && mySess[0].type === 'L';
+                            const style = isLect ? 'background-color:var(--c-pri-l);' : '';
+                            row += `<td style="${style}">${mySess.map(x => this.getCellContent(x, true)).join('')}</td>`;
+                        }
+                    });
+                    return row + '</tr>';
+                }).join('');
+                tableHtml = `<table class="tt-tbl">${header}${body}</tbody></table>`;
+
+            } else {
+                // Time vs Days (Standard)
+                let skipFlags = new Array(days.length).fill(false);
+                const rows = slots.map((s,i) => {
+                    if(s.type=='B') { skipFlags.fill(false); return `<tr><td class="col-time">${this.fmtTime(s.t)}</td><td colspan="${days.length}" style="text-align:center; background:#e2e8f0; color:#94a3b8; font-weight:600;">BREAK</td></tr>`; }
+                    const cells = days.map((d, dIdx) => {
+                        if(skipFlags[dIdx]) { skipFlags[dIdx]=false; return ''; }
+                        
+                        if (busyMap[d] && busyMap[d].includes(i)) { return `<td style="background:#fee2e2; color:#b91c1c; font-weight:800; text-align:center; font-size:11px;">BUSY</td>`; }
+
+                        const mySess = []; 
+                        this.db.classes.forEach(c => { 
+                            const cd = this.tt[c.name]; 
+                            if(cd && cd[d] && cd[d][i]) {
+                                cd[d][i].forEach(x => { if(x.prof==pid) mySess.push({...x, c:c.name}); }); 
+                            }
+                        });
+
+                        let doMerge = false;
+                        if(mySess.length > 0 && mySess.every(x => x.type === 'P' && x.s === 1)) { 
+                            if (i < slots.length - 1 && slots[i+1].type === 'A') doMerge = true; 
+                        }
+                        
+                        if(doMerge) { 
+                            skipFlags[dIdx] = true; 
+                            return `<td rowspan="2" style="background-color:var(--c-acc-l); vertical-align:middle; border:1px solid #cbd5e1;">${mySess.map(x=>this.getCellContent(x, true)).join('')}</td>`; 
+                        }
+                        
+                        const isLect = mySess.length > 0 && mySess[0].type === 'L';
+                        const style = isLect ? 'background-color:var(--c-pri-l);' : '';
+                        return `<td style="${style}">${mySess.map(x => this.getCellContent(x, true)).join('')}</td>`;
+                    }).join('');
+                    return `<tr><td class="col-time">${this.fmtTime(s.t)}</td>${cells}</tr>`;
+                }).join('');
+                tableHtml = `<table class="tt-tbl"><thead><tr><th style="width:100px;">Time</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+            }
+            
+            document.getElementById('out-fac').innerHTML = `<div class="fsp-card"><div class="fsp-cc" style="padding:0;">${tableHtml}</div></div>`;
+        }
+
+        makeDoc(title, content) {
+            const o = this.db.org;
+            const header = `<div style="text-align:center; margin-bottom:15px; font-family:Arial, sans-serif; border-bottom:2px solid #4f46e5; padding-bottom:10px;">${o.logo ? `<img src="${o.logo}" style="height:60px; margin-bottom:5px;">` : ''}<h1 style="margin:0; color:#1e293b; font-size:24px; text-transform:uppercase; letter-spacing:1px;">${o.name || 'COLLEGE NAME'}</h1><h2 style="margin:2px 0; color:#333; font-size:16px;">${o.dept || ''}</h2><h3 style="margin:2px 0; color:#444; font-size:14px;">Academic Year: ${o.year || '2025-2026'}</h3></div><h2 style="margin:15px 0 10px 0; color:#1e293b; font-size:20px; text-align:center; text-transform:uppercase; text-decoration:underline; letter-spacing:0.5px;">${title}</h2>`;
+            const footer = `<table style="width:100%; border:none; margin-top:50px; font-family:Arial, sans-serif;"><tr style="border:none;"><td style="border:none; text-align:left; width:33%; vertical-align:top;"><div style="border-top:1px solid #000; width:150px; display:inline-block;"></div><br><b>Coordinator</b></td><td style="border:none; width:33%;"></td><td style="border:none; text-align:right; width:33%; vertical-align:top;"><div style="border-top:1px solid #000; width:150px; display:inline-block;"></div><br><b>HOD</b></td></tr></table>`;
+            const styles = `<style>@page { size: landscape; margin: 0.4in; } body { font-family: 'Arial', sans-serif; font-size: 10pt; } table { border-collapse: collapse; width: 100%; margin-top: 10px; table-layout: fixed; border: 1px solid #94a3b8; } th { background-color: #f8fafc !important; color: #1e293b !important; -webkit-print-color-adjust: exact; padding: 12px; border: 1px solid #94a3b8; font-size: 10pt; font-weight: bold; text-align:center; vertical-align:middle; text-transform:uppercase; } td { border: 1px solid #94a3b8; padding: 6px; vertical-align: top; text-align:left; } .break { background-color: #e2e8f0 !important; -webkit-print-color-adjust: exact; color: #000; text-align: center; font-weight:bold; letter-spacing: 2px; border: 1px solid #94a3b8; } .prac { background-color: #ecfdf5 !important; -webkit-print-color-adjust: exact; } .lect { background-color: #eef2ff !important; -webkit-print-color-adjust: exact; } .room { font-weight: bold; } .cc-badge-dark { display:inline-block; background:#1e293b !important; color:#fff !important; padding:1px 4px; border-radius:3px; font-size:10px; -webkit-print-color-adjust: exact; } .item-box { border-bottom: 1px solid #ccc; padding: 4px; margin-bottom: 2px; text-align: left; } .ib-l { background-color: #eef2ff !important; color: #1e40af; } .ib-p { background-color: #ecfdf5 !important; color: #064e3b; } </style>`;
+            const html = `<html><head><meta charset='utf-8'>${styles}</head><body>${header}${content}${footer}</body></html>`;
+            const b = new Blob([html], { type: 'application/msword' });
+            const u = URL.createObjectURL(b);
+            const a = document.createElement('a'); a.href = u; a.download = `${title.replace(/\s+/g,'_')}.doc`; a.click();
+        }
+
+        expC(idx) {
+            const c = this.db.classes[idx]; const days = this.db.days; const slots = this.db.slots; const format = this.db.org.format || "TimeDays";
+            let tbl = '';
+            if (format === 'DaysTime') {
+                let header = `<thead><tr><th style="width:100px;">Day</th>${slots.map(s => `<th>${this.fmtTime(s.t)}</th>`).join('')}</tr></thead><tbody>`;
+                let body = days.map(d => {
+                    let row = `<tr><td style="font-weight:bold;">${d}</td>`;
+                    let skipCount = 0;
+                    slots.forEach((s, sIdx) => {
+                        if(skipCount > 0) { skipCount--; return; }
+                        if(s.type === 'B') { row += `<td class="break">///</td>`; return; }
+                        const sess = (this.tt[c.name]&&this.tt[c.name][d]) ? this.tt[c.name][d][sIdx] : [];
+                        let isStartPrac = sess && sess.length > 0 && sess.every(x => x.type === 'P' && x.s === 1);
+                        if (isStartPrac && sIdx < slots.length - 1 && slots[sIdx+1].type === 'A') {
+                            skipCount = 1; row += `<td colspan="2" class="prac">${sess.map(x => this.getCellContent(x)).join('')}</td>`;
+                        } else {
+                            const isLect = sess && sess.length > 0 && sess[0].type === 'L';
+                            row += `<td style="${isLect ? 'background-color:#eef2ff !important; -webkit-print-color-adjust: exact;' : ''}">${sess ? sess.map(x => this.getCellContent(x)).join('') : ''}</td>`;
+                        }
+                    });
+                    return row + '</tr>';
+                }).join('');
+                tbl = `<table>${header}${body}</tbody></table>`;
+            } else {
+                let skipFlags = new Array(days.length).fill(false);
+                const rows = slots.map((s,i) => {
+                    if(s.type=='B') { skipFlags.fill(false); return `<tr><td style="font-weight:bold; text-align:center; background:#e2e8f0;">${this.fmtTime(s.t)}</td><td colspan="${days.length}" class="break">BREAK</td></tr>`; }
+                    const cells = days.map((d, dIdx) => {
+                        if(skipFlags[dIdx]) { skipFlags[dIdx]=false; return ''; }
+                        const sess = (this.tt[c.name]&&this.tt[c.name][d]) ? this.tt[c.name][d][i] : [];
+                        let doMerge = false;
+                        if(sess && sess.length > 0 && sess.every(x => x.type === 'P' && x.s === 1)) { if (i < slots.length - 1 && slots[i+1].type === 'A') doMerge = true; }
+                        if(doMerge) { skipFlags[dIdx] = true; return `<td rowspan="2" class="prac">${sess.map(x => this.getCellContent(x)).join('')}</td>`; }
+                        const isLect = sess && sess.length > 0 && sess[0].type === 'L';
+                        const bg = isLect ? 'background-color:#eef2ff !important; -webkit-print-color-adjust: exact;' : '';
+                        return `<td style="${bg}">${sess ? sess.map(x => this.getCellContent(x)).join('') : ''}</td>`;
+                    }).join('');
+                    return `<tr><td style="font-weight:bold; text-align:center; background:#fff;">${this.fmtTime(s.t)}</td>${cells}</tr>`;
+                }).join('');
+                tbl = `<table><thead><tr><th style="width:100px;">Time</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+            }
+            this.makeDoc(`${c.name} Timetable`, tbl);
+        }
+
+        expF() { 
+            const pid = document.getElementById('sel-fac').value; if(!pid) return alert('Select a faculty first'); const pName = this.getProfName(pid); const days = this.db.days; const slots = this.db.slots; const format = this.db.org.format || "TimeDays";
+            let tbl = '';
+            if (format === 'DaysTime') {
+                let header = `<thead><tr><th style="width:100px;">Day</th>${slots.map(s => `<th>${this.fmtTime(s.t)}</th>`).join('')}</tr></thead><tbody>`;
+                let body = days.map(d => {
+                    let row = `<tr><td style="font-weight:bold;">${d}</td>`;
+                    let skipCount = 0;
+                    slots.forEach((s, sIdx) => {
+                        if(skipCount > 0) { skipCount--; return; }
+                        if(s.type === 'B') { row += `<td class="break">///</td>`; return; }
+                        const mySess = []; this.db.classes.forEach(c => { const cd = this.tt[c.name]; if(cd && cd[d] && cd[d][sIdx]) cd[d][sIdx].forEach(x => { if(x.prof==pid) mySess.push({...x, c:c.name}); }); });
+                        let isStartPrac = mySess.length > 0 && mySess.every(x => x.type === 'P' && x.s === 1);
+                        if (isStartPrac && sIdx < slots.length - 1 && slots[sIdx+1].type === 'A') {
+                            skipCount = 1; row += `<td colspan="2" class="prac">${mySess.map(x => this.getCellContent(x, true)).join('')}</td>`;
+                        } else {
+                            const isLect = mySess.length > 0 && mySess[0].type === 'L';
+                            row += `<td style="${isLect ? 'background-color:#eef2ff !important; -webkit-print-color-adjust: exact;' : ''}">${mySess.map(x => this.getCellContent(x, true)).join('')}</td>`;
+                        }
+                    });
+                    return row + '</tr>';
+                }).join('');
+                tbl = `<table>${header}${body}</tbody></table>`;
+            } else {
+                let skipFlags = new Array(days.length).fill(false);
+                const rows = slots.map((s,i) => {
+                    if(s.type=='B') { skipFlags.fill(false); return `<tr><td style="font-weight:bold; text-align:center; background:#e2e8f0;">${this.fmtTime(s.t)}</td><td colspan="${days.length}" class="break">BREAK</td></tr>`; }
+                    const cells = days.map((d, dIdx) => {
+                        if(skipFlags[dIdx]) { skipFlags[dIdx]=false; return ''; }
+                        const mySess = []; this.db.classes.forEach(c => { const cd = this.tt[c.name]; if(cd && cd[d] && cd[d][i]) cd[d][i].forEach(x => { if(x.prof==pid) mySess.push({...x, c:c.name}); }); });
+                        let doMerge = false;
+                        if(mySess.length > 0 && mySess.every(x => x.type === 'P' && x.s === 1)) { if (i < slots.length - 1 && slots[i+1].type === 'A') doMerge = true; }
+                        if(doMerge) { skipFlags[dIdx] = true; return `<td rowspan="2" class="prac">${mySess.map(x => this.getCellContent(x, true)).join('')}</td>`; }
+                        const isLect = mySess.length > 0 && mySess[0].type === 'L';
+                        return `<td style="${isLect ? 'background-color:#eef2ff !important; -webkit-print-color-adjust: exact;' : ''}">${mySess.map(x => this.getCellContent(x, true)).join('')}</td>`;
+                    }).join('');
+                    return `<tr><td style="font-weight:bold; text-align:center; background:#fff;">${this.fmtTime(s.t)}</td>${cells}</tr>`;
+                }).join('');
+                tbl = `<table><thead><tr><th style="width:100px;">Time</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+            }
+            this.makeDoc(`${pName} Timetable`, tbl);
+        }
+
+        expM() {
+            const days = this.db.days; const slots = this.db.slots; const format = this.db.org.format || "TimeDays";
+            let tbl = '';
+            if (format === 'DaysTime') {
+                let header = `<thead><tr><th style="width:100px;">Day</th>${slots.map(s => `<th>${this.fmtTime(s.t)}</th>`).join('')}</tr></thead><tbody>`;
+                let body = days.map(d => {
+                    let row = `<tr><td style="font-weight:bold;">${d}</td>`;
+                    slots.forEach((s, sIdx) => {
+                        if(s.type === 'B') { row += `<td class="break">///</td>`; return; }
+                        let allSess = []; this.db.classes.forEach(c => { const cd = this.tt[c.name]; if(cd && cd[d] && cd[d][sIdx]) { cd[d][sIdx].forEach(x => allSess.push({...x, c: c.name})); } });
+                        allSess.sort((a,b) => a.c.localeCompare(b.c));
+                        const content = allSess.map(x => `<div style="border-bottom:1px dashed #ccc; margin-bottom:2px;"><b>[${x.c}]</b> ${x.name} (${x.type})</div>`).join('');
+                        row += `<td style="vertical-align:top; font-size:11px;">${content}</td>`;
+                    });
+                    return row + '</tr>';
+                }).join('');
+                tbl = `<table>${header}${body}</tbody></table>`;
+            } else {
+                const rows = slots.map((s,i) => {
+                    if(s.type=='B') return `<tr><td style="font-weight:bold; text-align:center; background:#e2e8f0;">${this.fmtTime(s.t)}</td><td colspan="${days.length}" class="break">BREAK</td></tr>`;
+                    const cells = days.map(d => {
+                        let allSess = []; this.db.classes.forEach(c => { const cd = this.tt[c.name]; if(cd && cd[d] && cd[d][i]) { cd[d][i].forEach(x => allSess.push({...x, c: c.name})); } });
+                        allSess.sort((a,b) => a.c.localeCompare(b.c));
+                        const cellContent = allSess.map(x => { const prof = this.getProfShort(x.prof); const typeCol = x.type === 'P' ? '#065f46' : '#4f46e5'; return `<div style="margin-bottom:4px; padding-bottom:4px; border-bottom:1px dashed #94a3b8;"><span style="font-weight:bold; color:#475569;">[${x.c}]</span><span style="font-weight:bold;">${x.name}</span><span style="color:${typeCol}; font-weight:bold; font-size:10px;">[${x.type}]</span>${x.batch!='All' ? `<span class="cc-badge-dark">${x.batch}</span>` : ''}<span>${prof}</span>${x.room ? `<span style="font-size:10px;">📍</span><span class="cc-badge-dark">${x.room}</span>` : ''}</div>`; }).join('');
+                        return `<td style="vertical-align:top;">${cellContent}</td>`;
+                    }).join('');
+                    return `<tr><td style="font-weight:bold; text-align:center; background:#fff;">${this.fmtTime(s.t)}</td>${cells}</tr>`;
+                }).join('');
+                tbl = `<table><thead><tr><th style="width:100px;">Time</th>${days.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+            }
+            this.makeDoc(`Master Timetable`, tbl);
+        }
+        
+        askClear() { document.getElementById('fsp-modal').classList.remove('hidden'); }
+        closeModal() { document.getElementById('fsp-modal').classList.add('hidden'); }
+        doClear() { this.closeModal(); localStorage.removeItem('fsp_v142_db'); localStorage.removeItem('fsp_v142_tt'); this.db = JSON.parse(JSON.stringify(DEF)); this.tt = {}; this.save(); this.render(); document.getElementById('out-tt').innerHTML = ''; document.getElementById('out-master').innerHTML = ''; document.getElementById('out-fac').innerHTML = ''; document.getElementById('out-stats').classList.add('hidden'); document.getElementById('out-err').classList.add('hidden'); }
+        clearData() { this.askClear(); }
+        backup() { const b = new Blob([JSON.stringify(this.db)],{type:'application/json'}); const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href=u; a.download='fsp_backup.json'; a.click(); }
+        restore(inp) { const f = inp.files[0]; if(!f) return; const r = new FileReader(); r.onload = e => { try { const d = JSON.parse(e.target.result); if(d.profs) { this.db=d; this.save(); this.init(); alert('Restored!'); } } catch(err) { alert('Invalid File'); } }; r.readAsText(f); }
+    }
+    window.FSP = new App();
+})();
+</script>
+</body>
+</html>
